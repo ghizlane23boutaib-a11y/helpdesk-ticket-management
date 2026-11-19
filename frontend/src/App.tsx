@@ -1,13 +1,17 @@
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Toaster } from 'sonner'
 import AppLayout from '@/layouts/AppLayout'
-import DashboardPage from '@/pages/DashboardPage'
-import KanbanPage from '@/pages/KanbanPage'
-import NotFoundPage from '@/pages/NotFoundPage'
-import TicketCreatePage from '@/pages/TicketCreatePage'
-import TicketDetailsPage from '@/pages/TicketDetailsPage'
-import TicketEditPage from '@/pages/TicketEditPage'
-import TicketsPage from '@/pages/TicketsPage'
+
+// Each page is loaded only when it is first visited (code splitting).
+// This keeps the initial download small; see the <Suspense> in AppLayout.
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'))
+const TicketsPage = lazy(() => import('@/pages/TicketsPage'))
+const TicketCreatePage = lazy(() => import('@/pages/TicketCreatePage'))
+const TicketDetailsPage = lazy(() => import('@/pages/TicketDetailsPage'))
+const TicketEditPage = lazy(() => import('@/pages/TicketEditPage'))
+const KanbanPage = lazy(() => import('@/pages/KanbanPage'))
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 function App() {
   return (
