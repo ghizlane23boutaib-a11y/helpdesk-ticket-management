@@ -1,0 +1,177 @@
+import { useState, type ReactNode } from 'react'
+import { ArrowLeft, Pencil, Trash2 } from 'lucide-react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { toast } from 'sonner'
+import DeleteTicketDialog from '@/components/DeleteTicketDialog'
+import ErrorState from '@/components/ErrorState'
+import PriorityBadge from '@/components/PriorityBadge'
+import StatusBadge from '@/components/StatusBadge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useTicket } from '@/hooks/useTicket'
+import { getErrorMessage } from '@/lib/errors'
+import { formatDateTime, formatTicketId } from '@/lib/format'
+import { CATEGORY_LABELS, PRIORITIES, PRIORITY_LABELS, STATUSES, STATUS_LABELS } from '@/lib/ticketOptions'
+import { deleteTicket, updateTicket } from '@/services/ticketService'
+import type { Ticket, TicketPriority, TicketStatus } from '@/types/ticket'
+
+export default function TicketDetailsPage() {
+  const navigate = useNavigate()
+  const id = Number(useParams().id)
+  const { ticket, setTicket, loading, error, reload } = useTicket(id)
+  const [saving, setSaving] = useState(false)
+  const [ticketToDelete, setTicketToDelete] = useState<Ticket | null>(null)
+
+  // Saves a status or priority change immediately.
+  async function handleQuickUpdate(changes: { status?: TicketStatus; priority?: TicketPriority }) {
+    setSaving(true)
+    try {
+      const updated = await updateTicket(id, changes)
+      setTicket(updated)
+      toast.success('Ticket updated.')
+    } catch (err) {
+      toast.error(getErrorMessage(err))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleDelete(ticketToRemove: Ticket) {
+    try {
+      await deleteTicket(ticketToRemove.id)
+      toast.success('Ticket deleted successfully.')
+      navigate('/tickets')
+    } catch (err) {
+      toast.error(getErrorMessage(err))
+    }
+  }
+
+  const backLink = (
+    <Button variant="ghost" size="sm" asChild className="mb-4 -ml-2">
+      <Link to="/tickets">
+        <ArrowLeft /> Back to tickets
+      </Link>
+    </Button>
+  )
+
+  if (error) {
+    return (
+      <>
+        {backLink}
+        <ErrorState message={error} onRetry={reload} />
+      </>
+    )
+  }
+
+  if (loading || !ticket) {
+    return (
+      <>
+        {backLink}
+        <div className="grid gap-6 lg:grid-cols-3">
+          <Skeleton className="h-72 rounded-xl bg-white lg:col-span-2" />
+          <Skeleton className="h-72 rounded-xl bg-white" />
+        </div>
+      </>
+    )
+  }
+
+  return (
+    <>
+      {backLink}
+
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <p className="font-mono text-sm text-muted-foreground">{formatTicketId(ticket.id)}</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight break-words">{ticket.title}</h1>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <StatusBadge status={ticket.status} />
+            <PriorityBadge priority={ticket.priority} />
+          </div>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <Button variant="outline" asChild>
+            <Link to={`/tickets/${ticket.id}/edit`}>
+              <Pencil /> Edit
+            </Link>
+          </Button>
+          <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => setTicketToDelete(ticket)}>
+            <Trash2 /> Delete
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Description</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {/* whitespace-pre-line keeps the line breaks typed by the user */}
+            <p className="text-sm leading-relaxed whitespace-pre-line text-slate-700">{ticket.description}</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Ticket information</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-sm">
+            <InfoRow label="Status">
+              <Select
+                value={ticket.status}
+                disabled={saving}
+                onValueChange={(value) => handleQuickUpdate({ status: value as TicketStatus })}
+              >
+                <SelectTrigger size="sm" className="w-36" aria-label="Change status">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {STATUSES.map((status) => (
+                    <SelectItem key={status} value={status}>
+                      {STATUS_LABELS[status]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </InfoRow>
+            <InfoRow label="Priority">
+              <Select
+                value={ticket.priority}
+                disabled={saving}
+                onValueChange={(value) => handleQuickUpdate({ priority: value as TicketPriority })}
+              >
+                <SelectTrigger size="sm" className="w-36" aria-label="Change priority">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {PRIORITIES.map((priority) => (
+                    <SelectItem key={priority} value={priority}>
+                      {PRIORITY_LABELS[priority]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </InfoRow>
+            <InfoRow label="Requester">{ticket.requester_name}</InfoRow>
+            <InfoRow label="Category">{CATEGORY_LABELS[ticket.category]}</InfoRow>
+            <InfoRow label="Created">{formatDateTime(ticket.created_at)}</InfoRow>
+            <InfoRow label="Last updated">{formatDateTime(ticket.updated_at)}</InfoRow>
+          </CardContent>
+        </Card>
+      </div>
+
+      <DeleteTicketDialog ticket={ticketToDelete} onClose={() => setTicketToDelete(null)} onConfirm={handleDelete} />
+    </>
+  )
+}
+
+function InfoRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <span className="text-muted-foreground">{label}</span>
+      <span className="text-right font-medium">{children}</span>
+    </div>
+  )
+}
