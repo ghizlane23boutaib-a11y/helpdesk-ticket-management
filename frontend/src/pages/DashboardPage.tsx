@@ -1,12 +1,10 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { CheckCircle2, CircleDot, Clock, Plus, Ticket as TicketIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import EmptyState from '@/components/EmptyState'
 import ErrorState from '@/components/ErrorState'
 import PageHeader from '@/components/PageHeader'
 import StatCard from '@/components/StatCard'
-import StatusDistributionChart from '@/components/StatusDistributionChart'
-import TicketActivityChart from '@/components/TicketActivityChart'
 import TicketTable from '@/components/TicketTable'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -14,6 +12,11 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { getErrorMessage } from '@/lib/errors'
 import { getTickets, getTicketStats } from '@/services/ticketService'
 import type { Ticket, TicketStats } from '@/types/ticket'
+
+// The charts library (Recharts) is large, so the charts are downloaded separately.
+// The stat cards and recent tickets can be shown before the charts are ready.
+const TicketActivityChart = lazy(() => import('@/components/TicketActivityChart'))
+const StatusDistributionChart = lazy(() => import('@/components/StatusDistributionChart'))
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<TicketStats | null>(null)
@@ -70,7 +73,9 @@ export default function DashboardPage() {
                 <CardDescription>Tickets created during the last 14 days</CardDescription>
               </CardHeader>
               <CardContent>
-                <TicketActivityChart activity={stats.activity} />
+                <Suspense fallback={<Skeleton className="h-[260px] w-full" />}>
+                  <TicketActivityChart activity={stats.activity} />
+                </Suspense>
               </CardContent>
             </Card>
 
@@ -80,7 +85,9 @@ export default function DashboardPage() {
                 <CardDescription>All tickets by current status</CardDescription>
               </CardHeader>
               <CardContent>
-                <StatusDistributionChart stats={stats} />
+                <Suspense fallback={<Skeleton className="h-[320px] w-full" />}>
+                  <StatusDistributionChart stats={stats} />
+                </Suspense>
               </CardContent>
             </Card>
           </div>
