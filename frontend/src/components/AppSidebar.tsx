@@ -1,10 +1,11 @@
-import { LayoutDashboard, LifeBuoy, Ticket, X } from 'lucide-react'
+import { Columns3, LayoutDashboard, LifeBuoy, Ticket, X } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { cn } from '@/lib/utils'
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
   { to: '/tickets', label: 'Tickets', icon: Ticket },
+  { to: '/kanban', label: 'Kanban Board', icon: Columns3 },
 ]
 
 interface AppSidebarProps {

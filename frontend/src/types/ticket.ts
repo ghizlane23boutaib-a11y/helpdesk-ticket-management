@@ -17,6 +17,14 @@ export interface Ticket {
   updated_at: string
 }
 
+export interface Comment {
+  id: number
+  ticket_id: number
+  content: string
+  created_at: string
+  updated_at: string
+}
+
 // The fields a user can fill in the create/edit form.
 export interface TicketFormData {
   title: string

@@ -6,6 +6,7 @@ import DeleteTicketDialog from '@/components/DeleteTicketDialog'
 import ErrorState from '@/components/ErrorState'
 import PriorityBadge from '@/components/PriorityBadge'
 import StatusBadge from '@/components/StatusBadge'
+import TicketComments from '@/components/TicketComments'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -103,17 +104,23 @@ export default function TicketDetailsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Description</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {/* whitespace-pre-line keeps the line breaks typed by the user */}
-            <p className="text-sm leading-relaxed whitespace-pre-line text-slate-700">{ticket.description}</p>
-          </CardContent>
-        </Card>
+        <div className="space-y-6 lg:col-span-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Description</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {/* whitespace-pre-line keeps the line breaks typed by the user */}
+              <p className="text-sm leading-relaxed break-words whitespace-pre-line text-slate-700">{ticket.description}</p>
+            </CardContent>
+          </Card>
 
-        <Card>
+          <TicketComments ticketId={ticket.id} />
+        </div>
+
+        {/* self-start: keeps its own height next to the comments.
+            order-first: on mobile, show it before the description and comments. */}
+        <Card className="order-first self-start lg:order-none">
           <CardHeader>
             <CardTitle>Ticket information</CardTitle>
           </CardHeader>
