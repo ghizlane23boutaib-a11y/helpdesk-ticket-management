@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Bell, Menu, Search } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
+import UserMenu from '@/components/UserMenu'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -84,15 +85,7 @@ export default function AppHeader({ onMenuClick }: AppHeaderProps) {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <div className="flex items-center gap-3 border-l pl-3">
-          <div className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-violet-600 text-sm font-semibold text-white">
-            SA
-          </div>
-          <div className="hidden text-sm leading-tight md:block">
-            <p className="font-medium">Support Agent</p>
-            <p className="text-xs text-muted-foreground">IT Support</p>
-          </div>
-        </div>
+        <UserMenu />
       </div>
     </header>
   )

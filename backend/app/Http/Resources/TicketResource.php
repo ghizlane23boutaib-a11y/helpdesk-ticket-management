@@ -17,6 +17,11 @@ class TicketResource extends JsonResource
             'category' => $this->category,
             'priority' => $this->priority,
             'status' => $this->status,
+            'assigned_to' => $this->assigned_to,
+            // Only the public information of the assigned developer (no email).
+            'assignee' => $this->whenLoaded('assignee', fn () => $this->assignee
+                ? ['id' => $this->assignee->id, 'name' => $this->assignee->name]
+                : null),
             // These two are only included when the controller loaded them.
             'comments_count' => $this->whenCounted('comments'),
             'comments' => CommentResource::collection($this->whenLoaded('comments')),

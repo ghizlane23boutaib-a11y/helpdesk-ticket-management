@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import AssigneeSelect from '@/components/AssigneeSelect'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -13,6 +14,7 @@ import {
   STATUS_LABELS,
 } from '@/lib/ticketOptions'
 import type { TicketCategory, TicketFormData, TicketPriority, TicketStatus, ValidationErrors } from '@/types/ticket'
+import type { TeamMember } from '@/types/user'
 
 type FormErrors = Partial<Record<keyof TicketFormData, string>>
 
@@ -36,6 +38,9 @@ interface TicketFormProps {
   initialValues: TicketFormData
   submitLabel: string
   showStatus?: boolean // the status is only editable after creation
+  // Shown to managers only: the developers a ticket can be assigned to.
+  assignableDevelopers?: TeamMember[]
+  showAssignee?: boolean
   serverErrors?: ValidationErrors // 422 errors returned by Laravel
   onSubmit: (values: TicketFormData) => Promise<void>
   onCancel: () => void
@@ -45,6 +50,8 @@ export default function TicketForm({
   initialValues,
   submitLabel,
   showStatus = false,
+  assignableDevelopers = [],
+  showAssignee = false,
   serverErrors = {},
   onSubmit,
   onCancel,
@@ -145,6 +152,17 @@ export default function TicketForm({
                 ))}
               </SelectContent>
             </Select>
+          </Field>
+        )}
+
+        {showAssignee && (
+          <Field id="assigned_to" label="Assigned to" error={errorFor('assigned_to')}>
+            <AssigneeSelect
+              id="assigned_to"
+              value={values.assigned_to}
+              developers={assignableDevelopers}
+              onChange={(developerId) => updateField('assigned_to', developerId)}
+            />
           </Field>
         )}
 
