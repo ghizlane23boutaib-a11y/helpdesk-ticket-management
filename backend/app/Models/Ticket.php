@@ -8,6 +8,7 @@ use App\Enums\TicketStatus;
 use Database\Factories\TicketFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Ticket extends Model
@@ -22,6 +23,7 @@ class Ticket extends Model
         'category',
         'priority',
         'status',
+        'assigned_to',
     ];
 
     protected function casts(): array
@@ -30,11 +32,18 @@ class Ticket extends Model
             'category' => TicketCategory::class,
             'priority' => TicketPriority::class,
             'status' => TicketStatus::class,
+            'assigned_to' => 'integer',
         ];
     }
 
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
+    }
+
+    /** The developer this ticket is assigned to (null when unassigned). */
+    public function assignee(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 }

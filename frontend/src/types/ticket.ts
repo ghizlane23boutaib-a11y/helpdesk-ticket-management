@@ -1,4 +1,5 @@
 // These types mirror the JSON returned by the Laravel API.
+import type { UserRole } from '@/types/user'
 
 export type TicketStatus = 'open' | 'in_progress' | 'resolved'
 export type TicketPriority = 'low' | 'medium' | 'high'
@@ -12,6 +13,8 @@ export interface Ticket {
   category: TicketCategory
   priority: TicketPriority
   status: TicketStatus
+  assigned_to: number | null
+  assignee: { id: number; name: string } | null
   comments_count?: number // only returned by the list endpoint
   created_at: string
   updated_at: string
@@ -21,6 +24,8 @@ export interface Comment {
   id: number
   ticket_id: number
   content: string
+  // null for comments written before user accounts existed
+  author: { id: number; name: string; role: UserRole } | null
   created_at: string
   updated_at: string
 }
@@ -33,6 +38,7 @@ export interface TicketFormData {
   category: TicketCategory
   priority: TicketPriority
   status: TicketStatus
+  assigned_to: number | null // only managers can change it
 }
 
 // Query parameters accepted by GET /api/tickets.
@@ -40,6 +46,7 @@ export interface TicketFilters {
   search?: string
   status?: TicketStatus
   priority?: TicketPriority
+  assignee?: 'me' | 'unassigned'
   page?: number
   per_page?: number
 }

@@ -34,4 +34,5 @@ export const EMPTY_TICKET_FORM: TicketFormData = {
   category: 'software',
   priority: 'medium',
   status: 'open',
+  assigned_to: null,
 }

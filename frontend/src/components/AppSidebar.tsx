@@ -1,11 +1,14 @@
-import { Columns3, LayoutDashboard, LifeBuoy, Ticket, X } from 'lucide-react'
+import { Columns3, LayoutDashboard, LifeBuoy, Ticket, Users, X } from 'lucide-react'
 import { NavLink } from 'react-router'
+import { useAuth } from '@/hooks/useAuth'
+import { isManager } from '@/lib/permissions'
 import { cn } from '@/lib/utils'
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
   { to: '/tickets', label: 'Tickets', icon: Ticket },
   { to: '/kanban', label: 'Kanban Board', icon: Columns3 },
+  { to: '/team', label: 'Team', icon: Users, managerOnly: true },
 ]
 
 interface AppSidebarProps {
@@ -14,6 +17,10 @@ interface AppSidebarProps {
 }
 
 export default function AppSidebar({ open, onClose }: AppSidebarProps) {
+  const { user } = useAuth()
+  // Pages reserved for managers are hidden for developers (the API also refuses them).
+  const visibleItems = navItems.filter((item) => !item.managerOnly || isManager(user))
+
   return (
     <>
       {/* Dark overlay behind the sidebar on mobile */}
@@ -46,7 +53,7 @@ export default function AppSidebar({ open, onClose }: AppSidebarProps) {
 
         <nav className="mt-4 flex-1 space-y-1 px-3">
           <p className="px-3 pb-2 text-xs font-medium uppercase tracking-wider text-sidebar-foreground/60">Menu</p>
-          {navItems.map((item) => (
+          {visibleItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

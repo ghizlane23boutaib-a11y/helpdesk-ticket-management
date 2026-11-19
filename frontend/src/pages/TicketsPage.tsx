@@ -16,7 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { getErrorMessage } from '@/lib/errors'
 import { PRIORITIES, PRIORITY_LABELS, STATUSES, STATUS_LABELS } from '@/lib/ticketOptions'
 import { deleteTicket, getTickets } from '@/services/ticketService'
-import type { PaginatedResponse, Ticket, TicketPriority, TicketStatus } from '@/types/ticket'
+import type { PaginatedResponse, Ticket, TicketFilters, TicketPriority, TicketStatus } from '@/types/ticket'
 
 const ALL = 'all' // Radix Select items cannot have an empty value
 
@@ -27,6 +27,7 @@ export default function TicketsPage() {
   const search = searchParams.get('search') ?? ''
   const status = searchParams.get('status') ?? ''
   const priority = searchParams.get('priority') ?? ''
+  const assignee = searchParams.get('assignee') ?? '' // "me" or "unassigned"
   const page = Number(searchParams.get('page') ?? 1)
 
   const [result, setResult] = useState<PaginatedResponse<Ticket> | null>(null)
@@ -46,6 +47,7 @@ export default function TicketsPage() {
           search: search || undefined,
           status: (status || undefined) as TicketStatus | undefined,
           priority: (priority || undefined) as TicketPriority | undefined,
+          assignee: (assignee || undefined) as TicketFilters['assignee'],
           page,
         })
         if (!ignore) setResult(data)
@@ -60,7 +62,7 @@ export default function TicketsPage() {
     return () => {
       ignore = true
     }
-  }, [search, status, priority, page, reloadKey])
+  }, [search, status, priority, assignee, page, reloadKey])
 
   // Changes one filter in the URL and goes back to page 1.
   function updateFilter(name: string, value: string) {
@@ -97,7 +99,7 @@ export default function TicketsPage() {
     }
   }
 
-  const hasFilters = Boolean(search || status || priority)
+  const hasFilters = Boolean(search || status || priority || assignee)
 
   return (
     <>
@@ -154,6 +156,17 @@ export default function TicketsPage() {
                     {PRIORITY_LABELS[value]}
                   </SelectItem>
                 ))}
+              </SelectContent>
+            </Select>
+
+            <Select value={assignee || ALL} onValueChange={(value) => updateFilter('assignee', value === ALL ? '' : value)}>
+              <SelectTrigger className="col-span-2 w-full md:w-44" aria-label="Filter by assignee">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>All assignees</SelectItem>
+                <SelectItem value="me">Assigned to me</SelectItem>
+                <SelectItem value="unassigned">Unassigned</SelectItem>
               </SelectContent>
             </Select>
           </div>
