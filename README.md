@@ -17,6 +17,7 @@ with session-based authentication (Laravel Sanctum) and two roles: **managers** 
 - [Demo accounts](#demo-accounts)
 - [API endpoints](#api-endpoints)
 - [Testing and quality checks](#testing-and-quality-checks)
+- [Demo data](#demo-data)
 - [Design decisions](#design-decisions)
 
 ## Features
@@ -133,9 +134,10 @@ helpdesk-ticket-management/
 │   │   ├── Models/                  User, Ticket, Comment
 │   │   └── Policies/                TicketPolicy (who can do what)
 │   ├── database/
-│   │   ├── factories/               Realistic demo data
+│   │   ├── data/                    demo_tickets.php: the 42 demo tickets and their comments
+│   │   ├── factories/               Test data for PHPUnit
 │   │   ├── migrations/              users, tickets and comments tables
-│   │   └── seeders/                 Demo team (UserSeeder) and 40 demo tickets
+│   │   └── seeders/                 UserSeeder (demo team) and DemoTicketSeeder
 │   ├── routes/api.php               API routes (public and protected)
 │   └── tests/Feature/               API, authentication and permission tests
 ├── frontend/                        React + TypeScript SPA
@@ -215,7 +217,7 @@ SANCTUM_STATEFUL_DOMAINS=localhost,localhost:5173,127.0.0.1,127.0.0.1:5173,127.0
 
 If you run the frontend on another port, add `localhost:<port>` to `SANCTUM_STATEFUL_DOMAINS`.
 
-Create the tables and load the demo data (the demo team and 40 tickets with comments):
+Create the tables and load the demo data (the demo team and 42 tickets with their comments, see [Demo data](#demo-data)):
 
 ```bash
 php artisan migrate --seed
@@ -336,7 +338,7 @@ Example responses:
 
 ```bash
 cd backend
-php artisan test              # 53 feature tests (in-memory SQLite, your MySQL data is not touched)
+php artisan test              # 55 feature tests (in-memory SQLite, your MySQL data is not touched)
 vendor/bin/pint --test        # code style (Laravel Pint)
 composer audit                # known security vulnerabilities
 ```
@@ -348,6 +350,7 @@ The tests cover:
 - **Comments:** comment authorship.
 - **Existing data:** tickets and comments created before authentication are preserved, including when the migrations run on an existing database.
 - **Ticket features:** CRUD, validation, search, filters, pagination and statistics.
+- **Demo data:** the seeded tickets are consistent (assigned developers, authored comments, no future dates) and seeding twice creates no duplicates.
 
 ### Frontend
 
@@ -359,11 +362,25 @@ npm run build                 # production build
 npm audit                     # known security vulnerabilities
 ```
 
-### Demo data
+## Demo data
+
+`php artisan migrate --seed` loads a realistic month of work for a small software team.
+The 42 tickets are defined in [`backend/database/data/demo_tickets.php`](backend/database/data/demo_tickets.php):
+
+- **Scenarios:** backend and API bugs, frontend issues, database problems, authentication and security fixes, deployments, plus hardware, network and account requests.
+- **Each ticket:**
+  - a specific title, and a description with the problem, expected behavior and actual behavior
+  - a category and priority
+  - a status: 19 resolved, 11 in progress, 12 open (6 not assigned yet)
+  - a creation date within the last four weeks
+- **Comments:** about 100, telling each ticket's story. Sarah (manager) triages and assigns the ticket; Ahmed or Youssef (developers) investigate and report their findings; resolved tickets end with a fix and a verification.
+
+Dates are calculated relative to the day you run the seeder, so the dashboard always shows recent activity.
 
 ```bash
-php artisan db:seed           # demo team + 40 more demo tickets (assigned to the demo developers)
-php artisan db:seed --class=UserSeeder   # only the demo accounts
+php artisan db:seed                              # demo team + demo tickets (skipped if they already exist)
+php artisan db:seed --class=UserSeeder           # only the demo accounts
+php artisan db:seed --class=DemoTicketSeeder     # only the demo tickets (needs the demo accounts)
 ```
 
 ## Design decisions
