@@ -18,4 +18,10 @@ class Comment extends Model
     {
         return $this->belongsTo(Ticket::class);
     }
+
+    /** The author (null for comments written before authentication existed). */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -6,6 +6,7 @@ import PageHeader from '@/components/PageHeader'
 import TicketForm from '@/components/TicketForm'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useDevelopers } from '@/hooks/useDevelopers'
 import { useTicket } from '@/hooks/useTicket'
 import { getErrorMessage, getValidationErrors } from '@/lib/errors'
 import { formatTicketId } from '@/lib/format'
@@ -16,6 +17,7 @@ export default function TicketEditPage() {
   const navigate = useNavigate()
   const id = Number(useParams().id)
   const { ticket, loading, error, reload } = useTicket(id)
+  const developers = useDevelopers(true) // this page is only reachable by managers
   const [serverErrors, setServerErrors] = useState<ValidationErrors>({})
 
   async function handleSubmit(values: TicketFormData) {
@@ -51,9 +53,12 @@ export default function TicketEditPage() {
                 category: ticket.category,
                 priority: ticket.priority,
                 status: ticket.status,
+                assigned_to: ticket.assigned_to,
               }}
               submitLabel="Save changes"
               showStatus
+              showAssignee
+              assignableDevelopers={developers}
               serverErrors={serverErrors}
               onSubmit={handleSubmit}
               onCancel={() => navigate(`/tickets/${id}`)}

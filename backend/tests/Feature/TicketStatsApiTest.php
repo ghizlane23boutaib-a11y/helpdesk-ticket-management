@@ -3,12 +3,20 @@
 namespace Tests\Feature;
 
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class TicketStatsApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->developer()->create());
+    }
 
     public function test_it_returns_counts_by_status(): void
     {

@@ -19,7 +19,10 @@ export async function getTicket(id: number): Promise<Ticket> {
   return response.data.data
 }
 
-export async function createTicket(data: TicketFormData): Promise<Ticket> {
+// New tickets always start as "open"; only managers may send assigned_to.
+export type NewTicketData = Omit<TicketFormData, 'status' | 'assigned_to'> & { assigned_to?: number | null }
+
+export async function createTicket(data: NewTicketData): Promise<Ticket> {
   const response = await api.post<{ data: Ticket }>('/tickets', data)
   return response.data.data
 }

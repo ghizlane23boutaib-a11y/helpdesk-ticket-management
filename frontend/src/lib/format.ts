@@ -1,4 +1,3 @@
-// Display helpers shared by several pages.
 
 /** 7 -> "TCK-0007" */
 export function formatTicketId(id: number): string {

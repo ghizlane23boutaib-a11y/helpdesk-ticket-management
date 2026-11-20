@@ -26,7 +26,6 @@ class TicketStatsController extends Controller
             ->groupBy('day')
             ->pluck('total', 'day');
 
-        // Build one entry per day, using 0 for days without tickets.
         $activity = [];
         for ($i = 0; $i < self::ACTIVITY_DAYS; $i++) {
             $day = $firstDay->copy()->addDays($i)->toDateString();

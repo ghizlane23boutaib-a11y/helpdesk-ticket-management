@@ -26,7 +26,6 @@ export default function StatusDistributionChart({ stats }: { stats: TicketStats 
             <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e2e8f0', fontSize: 13 }} />
           </PieChart>
         </ResponsiveContainer>
-        {/* Total in the middle of the donut */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-2xl font-semibold">{stats.total}</span>
           <span className="text-xs text-muted-foreground">tickets</span>

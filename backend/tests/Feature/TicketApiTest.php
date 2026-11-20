@@ -4,12 +4,21 @@ namespace Tests\Feature;
 
 use App\Models\Comment;
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class TicketApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Managers have every permission; role restrictions are tested in TicketPermissionsTest.
+        $this->actingAs(User::factory()->manager()->create());
+    }
 
     private function validTicketData(array $overrides = []): array
     {
