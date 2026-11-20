@@ -23,7 +23,6 @@ export default function AppSidebar({ open, onClose }: AppSidebarProps) {
 
   return (
     <>
-      {/* Dark overlay behind the sidebar on mobile */}
       {open && (
         <div className="fixed inset-0 z-30 bg-slate-950/50 lg:hidden" onClick={onClose} aria-hidden="true" />
       )}

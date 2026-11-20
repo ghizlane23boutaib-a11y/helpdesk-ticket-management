@@ -26,7 +26,6 @@ export default function KanbanPage() {
     async function loadBoard() {
       setError(null)
       try {
-        // One request per column, all sent at the same time.
         const [open, inProgress, resolved] = await Promise.all(
           STATUSES.map((status) => getTickets({ status, per_page: TICKETS_PER_COLUMN })),
         )

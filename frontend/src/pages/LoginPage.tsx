@@ -54,7 +54,6 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen bg-background">
-      {/* Left panel (desktop only), same navy style as the sidebar */}
       <aside className="hidden w-[44%] flex-col justify-between bg-sidebar p-12 text-sidebar-foreground lg:flex">
         <div className="flex items-center gap-2.5">
           <div className="flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 text-white">
@@ -81,7 +80,6 @@ export default function LoginPage() {
         <p className="text-xs text-sidebar-foreground/60">Ticket Management System</p>
       </aside>
 
-      {/* Login form */}
       <main className="flex flex-1 items-center justify-center p-6">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">

@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useAuth } from '@/hooks/useAuth'
 
-/** Profile dropdown in the header: name, email, role and logout. */
 export default function UserMenu() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()

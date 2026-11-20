@@ -41,7 +41,6 @@ export default function CommentList({ comments }: { comments: Comment[] }) {
                 · {formatDateTime(comment.created_at)}
               </time>
             </div>
-            {/* whitespace-pre-line keeps the line breaks typed by the user */}
             <p className="mt-1 text-sm break-words whitespace-pre-line text-slate-700">{comment.content}</p>
           </div>
         </li>

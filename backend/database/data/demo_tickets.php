@@ -13,7 +13,7 @@
 
 return [
 
-    // ---------------------------------------------------------------- Backend & API
+    // Backend & API
 
     [
         'title' => 'Login API returns 401 despite valid credentials',
@@ -132,7 +132,7 @@ return [
         ],
     ],
 
-    // ---------------------------------------------------------------- Frontend & UI
+    // Frontend & UI
 
     [
         'title' => 'Dashboard statistics are not refreshed after ticket updates',
@@ -239,7 +239,7 @@ return [
         ],
     ],
 
-    // ---------------------------------------------------------------- Database
+    // Database
 
     [
         'title' => 'Resolve foreign key constraint error when deleting a user',
@@ -305,7 +305,7 @@ return [
         ],
     ],
 
-    // ---------------------------------------------------------------- Authentication & Security
+    // Authentication & Security
 
     [
         'title' => 'Session expires unexpectedly after page refresh',
@@ -388,7 +388,7 @@ return [
         ],
     ],
 
-    // ---------------------------------------------------------------- Deployment
+    // Deployment
 
     [
         'title' => 'Staging deployment fails during database migrations',
@@ -464,7 +464,7 @@ return [
         'comments' => [],
     ],
 
-    // ---------------------------------------------------------------- Hardware
+    // Hardware
 
     [
         'title' => 'External monitor flickers on the new docking station',
@@ -510,7 +510,7 @@ return [
         'comments' => [],
     ],
 
-    // ---------------------------------------------------------------- Network
+    // Network
 
     [
         'title' => 'VPN disconnects every 10 minutes when working remotely',
@@ -558,7 +558,7 @@ return [
         ],
     ],
 
-    // ---------------------------------------------------------------- Accounts
+    // Accounts
 
     [
         'title' => 'Onboard new QA engineer with access to staging',
@@ -619,7 +619,7 @@ return [
         'comments' => [],
     ],
 
-    // ---------------------------------------------------------------- More product issues
+    // More product issues
 
     [
         'title' => 'CSV export of tickets contains broken characters',

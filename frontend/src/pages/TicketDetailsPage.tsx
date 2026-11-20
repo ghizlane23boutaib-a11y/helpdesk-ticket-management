@@ -120,7 +120,6 @@ export default function TicketDetailsPage() {
               <CardTitle>Description</CardTitle>
             </CardHeader>
             <CardContent>
-              {/* whitespace-pre-line keeps the line breaks typed by the user */}
               <p className="text-sm leading-relaxed break-words whitespace-pre-line text-slate-700">{ticket.description}</p>
             </CardContent>
           </Card>

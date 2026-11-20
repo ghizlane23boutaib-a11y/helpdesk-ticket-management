@@ -21,7 +21,6 @@ export default function TicketCreatePage() {
 
   async function handleSubmit(values: TicketFormData) {
     setServerErrors({})
-    // New tickets always start as "open", so the status is not sent.
     const { title, description, requester_name, category, priority } = values
     const ticket = { title, description, requester_name, category, priority }
 

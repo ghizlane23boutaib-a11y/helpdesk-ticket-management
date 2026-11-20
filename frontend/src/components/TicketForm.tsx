@@ -198,7 +198,6 @@ interface FieldProps {
   children: React.ReactNode
 }
 
-// Label + input + error message.
 function Field({ id, label, error, className, children }: FieldProps) {
   return (
     <div className={className}>

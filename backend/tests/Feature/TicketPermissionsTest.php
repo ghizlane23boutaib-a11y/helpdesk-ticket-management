@@ -37,7 +37,7 @@ class TicketPermissionsTest extends TestCase
         ], $overrides);
     }
 
-    // ----- Managers -----
+    // Managers
 
     public function test_manager_can_assign_reassign_and_unassign_a_ticket(): void
     {
@@ -94,7 +94,7 @@ class TicketPermissionsTest extends TestCase
         $this->assertDatabaseMissing('tickets', ['id' => $id]);
     }
 
-    // ----- Developers -----
+    // Developers
 
     public function test_developer_sees_all_team_tickets_with_their_assignments(): void
     {

@@ -39,7 +39,6 @@ class AuthController extends Controller
     {
         Auth::guard('web')->logout();
 
-        // Destroy the session and create a new CSRF token.
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

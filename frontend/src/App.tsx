@@ -25,9 +25,7 @@ function App() {
           <Routes>
             <Route path="login" element={<LoginPage />} />
 
-            {/* Everything else requires a logged-in user */}
             <Route element={<ProtectedRoute />}>
-              {/* Every page is rendered inside the layout (sidebar + header) */}
               <Route element={<AppLayout />}>
                 <Route index element={<DashboardPage />} />
                 <Route path="tickets" element={<TicketsPage />} />
@@ -48,7 +46,6 @@ function App() {
         </Suspense>
       </AuthProvider>
 
-      {/* Success and error notifications (toast.success / toast.error) */}
       <Toaster position="top-right" richColors closeButton />
     </BrowserRouter>
   )

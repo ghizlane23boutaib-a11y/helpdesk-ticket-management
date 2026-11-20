@@ -29,7 +29,6 @@ export default function DashboardPage() {
       setError(null)
       setStats(null)
       try {
-        // Run both requests at the same time.
         const [statsData, ticketsData] = await Promise.all([getTicketStats(), getTickets({ per_page: 5 })])
         setStats(statsData)
         setRecentTickets(ticketsData.data)
