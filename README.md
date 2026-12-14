@@ -1,6 +1,8 @@
-# Helpdesk – Ticket Management System
+# Helpdesk Ticket Management
 
-A full-stack helpdesk application for a software team: create, assign, track and resolve support tickets.
+[![CI](https://github.com/ghizlane23boutaib-a11y/helpdesk-ticket-management/actions/workflows/ci.yml/badge.svg)](https://github.com/ghizlane23boutaib-a11y/helpdesk-ticket-management/actions/workflows/ci.yml)
+
+A helpdesk app for a software team to create, assign, track and resolve support tickets.
 It is built with a **Laravel 12 REST API** and a **React 19 + TypeScript** single-page application,
 with session-based authentication (Laravel Sanctum) and two roles: **managers** and **developers**.
 
@@ -19,6 +21,7 @@ with session-based authentication (Laravel Sanctum) and two roles: **managers** 
 - [Testing and quality checks](#testing-and-quality-checks)
 - [Demo data](#demo-data)
 - [Design decisions](#design-decisions)
+- [License](#license)
 
 ## Features
 
@@ -57,14 +60,14 @@ with session-based authentication (Laravel Sanctum) and two roles: **managers** 
 ## Roles and permissions
 
 | Action | Manager | Developer |
-| --- | :---: | :---: |
-| View all team tickets, dashboard and Kanban board | ✅ | ✅ |
-| Create tickets | ✅ | ✅ (always unassigned and open) |
-| Add comments | ✅ | ✅ |
-| Change the status of a ticket | ✅ any ticket | ✅ only tickets assigned to them |
-| Change priority, edit or delete tickets | ✅ | ❌ |
-| Assign and reassign tickets | ✅ | ❌ |
-| View the team page | ✅ | ❌ |
+| --- | --- | --- |
+| View all team tickets, dashboard and Kanban board | Yes | Yes |
+| Create tickets | Yes | Yes (always unassigned and open) |
+| Add comments | Yes | Yes |
+| Change the status of a ticket | Any ticket | Only tickets assigned to them |
+| Change priority, edit or delete tickets | Yes | No |
+| Assign and reassign tickets | Yes | No |
+| View the team page | Yes | No |
 
 All rules are enforced by the Laravel API (`app/Policies/TicketPolicy.php`, a `view-team` gate and Form Request
 validation). The React app only hides the controls a user cannot use.
@@ -399,3 +402,7 @@ php artisan db:seed --class=DemoTicketSeeder     # only the demo tickets (needs 
 - **Filters stored in the URL** (`/tickets?assignee=me&status=open`), shareable and linkable from the dashboard and team page.
 - **Code splitting** – every page is loaded on demand with `React.lazy`, and the charts library is only downloaded
   when the dashboard is opened.
+
+## License
+
+Released under the [MIT License](LICENSE).
