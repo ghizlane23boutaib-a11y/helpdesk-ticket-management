@@ -21,6 +21,7 @@ with session-based authentication (Laravel Sanctum) and two roles: **managers** 
 - [Testing and quality checks](#testing-and-quality-checks)
 - [Demo data](#demo-data)
 - [Design decisions](#design-decisions)
+- [License](#license)
 
 ## Features
 
@@ -401,3 +402,7 @@ php artisan db:seed --class=DemoTicketSeeder     # only the demo tickets (needs 
 - **Filters stored in the URL** (`/tickets?assignee=me&status=open`), shareable and linkable from the dashboard and team page.
 - **Code splitting** – every page is loaded on demand with `React.lazy`, and the charts library is only downloaded
   when the dashboard is opened.
+
+## License
+
+Released under the [MIT License](LICENSE).

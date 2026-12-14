@@ -1,0 +1,32 @@
+# Environment files (keep the .env.example templates)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+dist-ssr/
+coverage/
+
+# Local databases and logs
+*.sqlite
+*.sqlite3
+*.log
+
+# Test caches
+.phpunit.cache/
+.phpunit.result.cache
+
+# IDE and OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.fleet/
+.nova/
+.zed/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
